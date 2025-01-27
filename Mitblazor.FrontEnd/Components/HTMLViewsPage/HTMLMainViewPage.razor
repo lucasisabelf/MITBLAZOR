@@ -1,0 +1,45 @@
+﻿@page "/"
+@inject NavigationManager NavigationManager
+
+<iframe src="@currentUrl" width="100%" height="100%" style="border:none; height: 100vh;"></iframe>
+
+@code {
+    private List<string> htmls = new();
+    private string currentUrl;
+    private int currentIndex = 0;
+    private readonly int intervalInMilliseconds = 5000;
+    private int coutn = 0;
+    private bool ChangePage = true;
+
+    protected override void OnInitialized()
+    {
+        htmls = new List<string>
+        {
+            "https://example.com",
+            "https://systel-global.com/brasil/balancas/",
+            "https://grupobembarato.com.br/"
+        };
+
+        currentUrl = htmls[currentIndex]; 
+        _ = RotateUrlsAsync(); 
+    }
+
+    private async Task RotateUrlsAsync()
+    {
+        while (true) 
+        {
+            coutn++;
+
+            if (coutn == 20 && ChangePage)
+            {
+                NavigationManager.NavigateTo("/table-price");
+            }
+            await Task.Delay(intervalInMilliseconds); 
+
+            currentIndex = (currentIndex + 1) % htmls.Count; 
+            currentUrl = htmls[currentIndex];
+
+            InvokeAsync(StateHasChanged);
+        }
+    }
+}

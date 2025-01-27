@@ -1,0 +1,32 @@
+﻿
+<MudThemeProvider />
+<MudPopoverProvider />
+
+<MudDialogProvider />
+
+<MudSnackbarProvider />
+
+@inherits LayoutComponentBase
+
+
+
+<div class="page">
+    
+    <style>
+        .sidebar{
+            display: none;
+        }
+    </style>
+
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+
+        @* class="content px-4" *@
+        <article style="padding: 0px !important">
+            @Body
+        </article>
+    </main>
+</div>
