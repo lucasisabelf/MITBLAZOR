@@ -8,7 +8,7 @@
     private string currentUrl;
     private int currentIndex = 0;
     private readonly int intervalInMilliseconds = 5000;
-    private int coutn = 0;
+    private int count = 0;
     private bool ChangePage = true;
 
     protected override void OnInitialized()
@@ -28,9 +28,9 @@
     {
         while (true) 
         {
-            coutn++;
+            count++;
 
-            if (coutn == 20 && ChangePage)
+            if (count == 20 && ChangePage)
             {
                 NavigationManager.NavigateTo("/table-price");
             }
